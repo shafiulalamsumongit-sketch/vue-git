@@ -1,0 +1,44 @@
+To simplify two-way bindings, Vue provides a directive, v-model, which is essentially syntactic sugar for the above:
+template
+
+<input v-model="text">
+v-model automatically syncs the <input>'s value with the bound state, so we no longer need to use an event handler for that.
+
+:value
+
+
+
+<script>
+export default {
+  data() {
+    return {
+      checked: true,
+       text: 'jjkjk'
+    }
+  }
+}
+</script>
+
+<template>
+	<input type="checkbox" id="checkbox" v-model="checked" />
+	<label for="checkbox">{{ checked }}</label>
+
+   <input v-value="text"  v-model="text" placeholder="Type here">
+  <p>{{ text }}</p>
+</template>
+--------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

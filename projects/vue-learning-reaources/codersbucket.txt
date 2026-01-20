@@ -1,0 +1,14 @@
+Qualification
+
+    Bachelor’s degree or equivalent experience in Computer Science or related field.
+    At least 1+ years of experience working with PHP frameworks such as CakePHP, Laravel, Zend, or similar.
+    Proficiency in PHP, ReactJS, jQuery, and experience with traditional databases (MySQL, MongoDB, PostgreSQL).
+    Hands-on experience with vector databases such as Pinecone, Qdrant or similar.
+    Demonstrable experience in integrating AI/ML models and services into web applications.
+    Proficiency in leveraging AI agents (e.g., GitHub Copilot) to generate and reuse code effectively.
+    Skilled in API development and integration (e.g., Google Maps, payment gateways).
+    Familiarity with open-source platforms like WordPress or Magento and front-end technologies (HTML5, CSS, etc.).
+    Experience with Linux/Unix environments, scripting languages, and CI/CD processes (Github preferred).
+    Familiarity with Microservice architecture and working in an Agile environment.
+    Excellent analytical, database design, and software development skills.
+    Strong team player with good English communication skills

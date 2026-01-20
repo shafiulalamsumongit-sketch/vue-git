@@ -1,0 +1,182 @@
+https://chatgpt.com/c/68c696cb-0470-8331-a4df-f596bdf0f586
+
+https://vuejs.org/guide/essentials/event-handling
+
+https://www.geeksforgeeks.org/advanced-javascript/vue-js-listening-to-events/
+
+Key Aliases
+​
+https://vuejs.org/guide/essentials/event-handling.html#listening-to-events
+Vue provides aliases for the most commonly used keys:
+
+    .enter
+    .tab
+    .delete (captures both "Delete" and "Backspace" keys)
+    .esc
+    .space
+    .up
+    .down
+    .left
+    .right
+
+----------------------------------
+https://www.freecodecamp.org/news/how-event-handling-works-in-vue-3-guide-for-devs/
+
+<template>
+  <form @submit.prevent="handleSubmit">
+    <input type="text" v-model="inputValue" />
+    <button type="submit">Submit</button>
+  </form>
+  <p>{{ output }}</p>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const inputValue = ref('');
+const output = ref('');
+
+function handleSubmit() {
+  output.value = `Form submitted with value: ${inputValue.value}`;
+}
+</script>
+
+Code explanation:
+
+    @submit.prevent: Prevents the form from refreshing the page when submitted, allowing the handleSubmit function to process the form data instead.
+
+    v-model="inputValue": Two-way data binding between the form input and the inputValue reactive variable. It updates in real time as the user types.
+
+2. The .stop Modifier
+
+The .stop modifier calls event.stopPropagation(), preventing the event from bubbling up to parent elements.
+
+
+stop
+<template>
+  <div @click="handleDivClick">
+    <button @click.stop="handleButtonClick">Click Me</button>
+  </div>
+  <p>{{ message }}</p>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const message = ref('');
+
+function handleDivClick() {
+  message.value = 'Div clicked!';
+}
+
+function handleButtonClick() {
+  message.value = 'Button clicked!';
+}
+</script>
+Code explanation:
+
+    .stop: Clicking the button only triggers handleButtonClick and prevents the click from propagating to the parent div. Without .stop, clicking the button would also trigger handleDivClick.
+
+When to use .stop: Use it to prevent parent elements from reacting to child element events.
+
+
+--------------------------
+
+Custom Events
+
+Custom Events
+
+In Vue, child components can emit custom events to communicate with parent components. This pattern is commonly used to pass data or trigger methods in parent components.
+Example: Emitting and Handling Custom Events
+
+Custom Events
+
+In Vue, child components can emit custom events to communicate with parent components. This pattern is commonly used to pass data or trigger methods in parent components.
+Example: Emitting and Handling Custom Events
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------
+
+v-on:[EVENT_TYPE]=”[HANDLER]”
+
+<tagname v-on:event="handler" > 
+   // Tag data
+</tagname>   
+Or
+<tagname @event="handler">
+  // Tag data 
+</tagname>
+
+Properties
+
+    event: It is an event to which we are listening and trigger our desired instruction when an event occurs.
+    handler: It is the way in which we handle the occurred event.
+
+The value of the handler can be of the following types: 
+
+    Inline Handlers: As the name suggests, inline handlers are used in cases where we only want to execute single-line code. 
+
+The syntax for the inline handler can be as:
+
+<button v-on:click='x++'> 
+    // Given inline handler increase the value of x by 1;
+        Increase 
+< /button>
+
+    Method Handlers: Method handler is used in case we have more lines of instruction, than inline handler and have some raw data to pass to the event handler for the progress of the handler.
+
+ <button v-on:click="submit('sam')">
+         Sumbit
+</button>
+
+
+
+
+
+<!--    function reference-->
+<div>
+    <button type="button" v-on:click ="handleClick">
+        Click me
+    </button>
+</div>
+
+<!--    method call -->
+<div>
+    <button type="button" v-on:click ="handleClick()">
+        Click me
+    </button>
+</div>
+
+
+
+
+
+
+
+. Listening to DOM Events (v-on / @)
+
+You use the directive v-on (or shorthand @) to bind an event.
+
+<button @click="greet('Shafiul')">Say Hi</button>
+
+<script>
+export default {
+  methods: {
+    greet(name) {
+      alert(`Hello ${name}`);
+    }
+  }
+}
+</script>

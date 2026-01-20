@@ -1,0 +1,115 @@
+https://www.w3schools.com/vue/vue_computed-properties.php
+
+
+
+Computed properties in Vue.js are a powerful and efficient way to handle derived data within your components. 
+They allow you to define properties whose values are calculated based on other reactive data properties.
+Key characteristics of computed properties:
+
+    Reactive Dependencies:
+    Computed properties automatically track the reactive data properties they depend on. When any of these dependencies change, the computed property's value is automatically re-evaluated.
+    Caching:
+    Computed properties are cached based on their dependencies. This means that if the dependencies haven't changed, the computed property will return its previously calculated value without re-running the function, making them more efficient than methods for derived values.
+    Declarative Syntax:
+    They offer a clean and declarative way to express derived state, improving code readability and maintainability.
+    Accessed like Data Properties:
+    You access computed properties in your template or other parts of your component just like you would a data property, without needing to call them as functions (e.g., {{ fullName }} instead of {{ getFullName() }}).
+n this example, fullName is a computed property. It depends on firstName and lastName. Whenever either firstName or lastName changes, fullName will automatically recalculate and update in the template. If neither changes, fullName will return its cached value.
+
+
+
+<script setup>
+import { ref, computed } from 'vue';
+
+const firstName = ref('John');
+const lastName = ref('Doe');
+
+const fullName = computed(() => {
+  return `${firstName.value} ${lastName.value}`;
+});
+</script>
+
+<template>
+  <div>
+    <p>First Name: {{ firstName }}</p>
+    <p>Last Name: {{ lastName }}</p>
+    <p>Full Name: {{ fullName }}</p>
+  </div>
+</template>
+
+---------------------------------------------------------------
+
+
+ <input type="checkbox" v-model="chbxVal"> {{ isImportant }}
+data() {
+  return {
+    chbxVal: false
+  }
+},
+computed: {
+  isImportant() {
+    if(this.chbxVal){
+      return 'yes'
+    }
+    else {
+      return 'no'
+  }
+} 
+
+
+Instead of a computed property, we can define the same function as a method. For the end result, the two approaches are indeed exactly the same. However, the difference is that computed properties are cached based on their reactive dependencies. A computed property will only re-evaluate when some of its reactive dependencies have changed.
+
+Writable Computed 
+Computed properties are by default getter-only. If you attempt to assign a new value to a computed property, you will receive a runtime warning. In the rare cases where you need a "writable" computed property, you can create one by providing both a getter and a setter:
+export default {
+  data() {
+    return {
+      firstName: 'John',
+      lastName: 'Doe'
+    }
+  },
+  computed: {
+    fullName: {
+      // getter
+      get() {
+        return this.firstName + ' ' + this.lastName
+      },
+      // setter
+      set(newValue) {
+        // Note: we are using destructuring assignment syntax here.
+        [this.firstName, this.lastName] = newValue.split(' ')
+      }
+    }
+  }
+}
+https://vuejs.org/guide/essentials/computed.html
+Getting the Previous Value 
+
+export default {
+  data() {
+    return {
+      count: 2
+    }
+  },
+  computed: {
+    // This computed will return the value of count when it's less or equal to 3.
+    // When count is >=4, the last value that fulfilled our condition will be returned
+    // instead until count is less or equal to 3
+    alwaysSmall(_, previous) {
+      if (this.count <= 3) {
+        return this.count
+      }
+
+      return previous
+    }
+  }
+}
+
+
+
+
+
+
+
+
+

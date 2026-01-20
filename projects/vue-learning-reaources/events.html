@@ -1,0 +1,63 @@
+
+ <style>
+    .pinkBG {
+      background-color: lightpink;
+    }
+  </style>
+<div id="app">
+<button @click="greet">Greet</button>
+
+
+Accessing Event Argument in Inline Handlers
+<!-- using $event special variable -->
+<button @click="warn('Form cannot be submitted yet.', $event)">
+  Submit
+</button>
+
+<!-- using inline arrow function -->
+<button @click="(event) => warn('Form cannot be submitted yet.', event)">
+  Submit
+</button>
+
+https://vuejs.org/guide/essentials/event-handling
+  <p>Message is: {{ message }}</p>
+	<input v-model="message" placeholder="edit me" />
+
+</div>
+
+
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script><script>
+  const app = Vue.createApp({
+data() {
+  return {
+    name: 'Vue.js',
+	message: ''
+  }
+},
+methods: {
+  greet(event) {
+    // `this` inside methods points to the current active instance
+    alert(`Hello ${this.name}!`)
+    // `event` is the native DOM event
+    if (event) {
+      alert(event.target.tagName)
+    }
+  },
+   say(message) {
+    alert(message)
+  },
+   warn(message, event) {
+    // now we have access to the native event
+    if (event) {
+      event.preventDefault()
+    }
+    alert(message)
+  }
+  
+  
+  
+}
+  })
+ app.mount('#app')
+</script>

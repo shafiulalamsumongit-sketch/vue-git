@@ -1,0 +1,247 @@
+
+ <style>
+    .pinkBG {
+      background-color: lightpink;
+    }
+  </style>
+<div id="app">
+<div v-bind:class="vueClass"> {{ message }} </div>
+  <ol>
+    <li v-for="x in manyFoods">{{ x }}</li>
+  </ol>
+  
+  
+  <button @click="count++">Add 1</button>
+<p>Count is: {{ count }}</p>
+  
+  
+  <!-- `greet` is the name of the method defined above -->
+<button @click="greet">Greet</button>
+  <button @click="say('hello')">Say hello</button>
+<button @click="say('bye')">Say bye</button>
+
+
+<!-- using $event special variable -->
+<button @click="warn('Form cannot be submitted yet.', $event)">
+  Submit
+</button>
+
+<!-- using inline arrow function -->
+<button @click="(event) => warn('Form cannot be submitted yet.', event)">
+  Submit
+</button>
+
+<!-- the click event's propagation will be stopped 
+<a @click.stop="doThis"></a>-->
+
+<!-- the submit event will no longer reload the page 
+<form @submit.prevent="onSubmit"></form>-->
+
+<!-- modifiers can be chained 
+<a @click.stop.prevent="doThat"></a>-->
+
+<!-- just the modifier 
+<form @submit.prevent></form>-->
+
+<!-- only trigger handler if event.target is the element itself -->
+<!-- i.e. not from a child element -->
+<!-- <div @click.self="doThat">...</div>-->
+
+The .capture, .once, and .passive modifiers mirror the options of the native addEventListener method:
+
+  <div @click.capture="handleClick">
+      <button>Click me</button>
+    </div>
+
+<!-- only call `submit` when the `key` is `Enter` -->
+<input @keyup.enter="handleClick" />
+
+
+<!--    function reference-->
+<div>
+    <button type="button" v-on:click ="handleClick">
+        Click me
+    </button>
+</div>
+
+<!--    method call -->
+<div>
+    <button type="button" v-on:click ="handleClick()">
+        Click me
+    </button>
+</div>
+
+
+    <h1 v-on:mouseover="over">
+          GeeksforGeeks
+      </h1>
+    <h2 v-on:mouseover="over">
+          Method Handler
+      </h2>
+
+    <h2 @on:mouseover="over">
+          Name: {{ name }}
+      </h2>
+    <h2 @on:mouseover="over">
+          Course: {{ Course }}
+      </h2>
+    <h2 @on:mouseover="over">
+          Age: {{ Age }}
+      </h2>
+    <h2 v-on:mouseover="over">
+          Batch: {{ Batch }}
+      </h2>
+    <button v-on:click="Pname">
+          Print Name
+      </button>
+    <button v-on:click="Pbatch">
+          Print Batch
+      </button><br />
+    <h2 id="temp"></h2>
+
+<input type="checkbox" id="checkbox" v-model="checked" />
+<label for="checkbox">{{ checked }}</label>
+<div>Checked names: {{ checkedNames }}</div>
+
+<input type="checkbox" id="jack" value="Jack" v-model="checkedNames" />
+<label for="jack">Jack</label>
+
+<input type="checkbox" id="john" value="John" v-model="checkedNames" />
+<label for="john">John</label>
+
+<input type="checkbox" id="mike" value="Mike" v-model="checkedNames" />
+<label for="mike">Mike</label>
+
+
+
+
+<div>Picked: {{ picked }}</div>
+
+<input type="radio" id="one" value="One" v-model="picked" />
+<label for="one">One</label>
+
+<input type="radio" id="two" value="Two" v-model="picked" />
+<label for="two">Two</label>
+
+	<div>Picked: {{ picked }}</div>
+
+	<input type="radio" id="one" value="One" v-model="picked" />
+	<label for="one">One</label>
+
+	<input type="radio" id="two" value="Two" v-model="picked" />
+	<label for="two">Two</label>
+
+<div>Selected: {{ selected }}</div>
+
+<select v-model="selected">
+  <option disabled value="">Please select one</option>
+  <option>A</option>
+  <option>B</option>
+  <option>C</option>
+</select>
+
+
+<div>Selected: {{ selected }}</div>
+
+<select v-model="selected">
+  <option v-for="option in options" :value="option.value">
+    {{ option.text }}
+  </option>
+</select>
+
+<div>status: {{ status }}</div>
+ <input type="checkbox" v-model="status" true-value="active" false-value="inactive" />
+ 
+ <select v-model="selected">
+  <!-- inline object literal -->
+  <option :value="{ number: 123 }">123</option>
+</select>
+
+
+<input v-model.trim="msg" />
+<div v-bind="objectOfAttrs">objectOfAttrs</div>
+</div>
+
+
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script><script>
+  const app = Vue.createApp({
+    data() {
+      return {
+	   checked: true,checkedNames: [],
+	     picked: 'One',	     
+		 selected: 'A',
+      options: [
+        { text: 'One', value: 'A' },
+        { text: 'Two', value: 'B' },
+        { text: 'Three', value: 'C' }
+      ],
+		   objectOfAttrs: {
+      id: 'container',
+      class: 'wrapper'
+    },
+		  status: 'inactive', // Initial value
+	   name: 'Sam',  msg: 'Sam       ', 
+                     Course: 'Mtech',
+                     Age: '23', 
+                     Batch: '5th',
+        message: "Hello World!",
+		vueClass: "pinkBG",
+		count: 0,
+		manyFoods: [
+        'Burrito',
+        'Salad',
+        'Cake',
+        'Soup',
+        'Fish',
+        'Pizza',
+        'Rice'
+      ]
+      }
+    },
+	methods: {
+	Pname: function () {
+                alert('Name is ' + this.name)
+            },
+            Pcourse: function () {
+                alert('Course is ' + this.Course)
+            },
+            Pbatch: function () {
+                alert('Batch is ' + this.Batch)
+            },
+            over: function (event) {
+                document.getElementById('temp').innerHTML = 
+                  (event.target).innerHTML;
+            },
+	
+	
+	
+	handleClick() {
+          alert('handleClick')
+          // Further processing with the captured username
+        },
+	 warn(message, event) {
+    // now we have access to the native event
+    if (event) {
+      event.preventDefault()
+    }
+    alert(message)
+  },
+	doThat() {
+    alert('doThat')
+  },
+	say(message) {
+    alert(message)
+  },
+  greet(event) {
+    // `this` inside methods points to the current active instance
+    alert(`Hello ${this.name}!`)
+    // `event` is the native DOM event
+    if (event) {
+      alert(event.target.tagName)
+    }
+  }
+  }
+  })
+ app.mount('#app')
+</script>

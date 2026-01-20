@@ -1,0 +1,58 @@
+mixins
+
+
+export default {
+  props: {
+    title: String
+  },
+  setup(props) {
+    console.log(props.title)
+  }
+}
+
+
+
+Setup Context
+​
+
+The second argument passed to the setup function is a Setup Context object. The context object exposes other values that may be useful inside setup:
+js
+
+export default {
+  setup(props, context) {
+    // Attributes (Non-reactive object, equivalent to $attrs)
+    console.log(context.attrs)
+
+    // Slots (Non-reactive object, equivalent to $slots)
+    console.log(context.slots)
+
+    // Emit events (Function, equivalent to $emit)
+    console.log(context.emit)
+
+    // Expose public properties (Function)
+    console.log(context.expose)
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
