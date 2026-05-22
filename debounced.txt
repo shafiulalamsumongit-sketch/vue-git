@@ -1,0 +1,3 @@
+Debounced API call
+A
+debounced API call is a programming technique used to ensure that an API request is only sent after a user has stopped performing a continuous action (like typing in a search bar) for a specified delay, thereby preventing unnecessary and frequent network requests

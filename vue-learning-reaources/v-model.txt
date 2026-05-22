@@ -1,0 +1,66 @@
+https://www.freecodecamp.org/news/how-event-handling-works-in-vue-3-guide-for-devs/
+
+Event Handling in Forms
+Vue’s v-model simplifies handling form inputs by creating two-way data binding between the form field and a data variable.
+
+https://asfakahmedsblog.hashnode.dev/understanding-vuejs-v-model-a-complete-guide
+
+
+
+
+<template>
+  <div>
+    <label for="name">Enter your name:</label>
+    <input type="text" id="name" v-model="name" />
+    <p>Your name is: {{ name }}</p>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const name = ref('');
+</script>
+
+
+<template>
+  <div>
+    <label>
+      <input type="checkbox" v-model="isSubscribed" /> Subscribe to newsletter
+    </label>
+    <p>{{ isSubscribed ? 'Thank you for subscribing!' : 'Please subscribe.' }}</p>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+const isSubscribed = ref(false);
+</script>
+
+Example 3: Radio Buttons
+Radio buttons are also supported by v-model. Here's an example where the selected gender is updated:
+
+<template>
+  <div>
+    <label>
+      <input type="radio" value="male" v-model="gender" /> Male
+    </label>
+    <label>
+      <input type="radio" value="female" v-model="gender" /> Female
+    </label>
+    <p>Selected gender: {{ gender }}</p>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const gender = ref('');
+</script>
+
+
+https://vuejs.org/guide/components/v-model.html
+
+https://asfakahmedsblog.hashnode.dev/understanding-vuejs-v-model-a-complete-guide
+
+ @input="$emit('update:modelValue', $event.target.value)"

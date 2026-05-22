@@ -1,0 +1,13 @@
+<Modalview :is-open="showModal" @close="showModal = false" />
+
+  <script>
+    export default {
+      props: ['isOpen'],
+      emits: ['close'],
+      methods: {
+        closeModal() {
+          this.$emit('close');
+        }
+      }
+    };
+    </script>

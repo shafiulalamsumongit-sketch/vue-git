@@ -1,0 +1,186 @@
+https://chatgpt.com/c/696b302a-af88-8323-bbad-a36685ce5c76
+
+
+Vue Router enables single-page application navigation by mapping components to routes using <router-view> and <router-link> or router.push(). 
+Setup involves creating routes with paths and components, employing createRouter and createWebHistory in main.js. 
+Key features include nested routes, dynamic parameters, and lazy loading.
+
+
+Core Concepts & Setup (Vue 3/4)
+
+Installation: Install via npm install vue-router@4.
+Configuration: Define routes with path, name, and component in a router file.
+Initialization: Use createRouter and createWebHistory to instantiate the router and app.use(router).
+Rendering: Use <router-view /> to display the active component.
+Navigation: Use <router-link :to="..."> for declarative links, which is equivalent to programmatic router.push(...). 
+
+
+
+const router = createRouter({history: createWebHistory(), routes})
+
+
+
+import { createApp } from 'vue'
+import router from './router'
+import App from './app.vue'
+
+createApp(App)
+  .use(router)
+  .mount('#app')
+
+<template>
+  <h1>Hello App!</h1>
+  <p><strong>Current route path:</strong> {{ $route.fullPath }}</p>
+  <nav>
+    <RouterLink to="/">Go to Home</RouterLink>
+    <RouterLink to="/about">Go to About</RouterLink>
+  </nav>
+  <main>
+    <RouterView />
+  </main>
+</template>
+
+
+
+
+
+// dynamic
+const routes = [
+  // dynamic segments start with a colon
+  { path: '/users/:id', component: User },
+]
+<template>
+  <div>
+    <!-- The current route is accessible as $route in the template -->
+    User {{ $route.params.id }}
+  </div>
+</template>
+
+
+/users/:username/posts/:postId
+
+const routes = [
+  // matches /o/3549
+  { path: '/o/:orderId' },
+  // matches /p/books
+  { path: '/p/:productName' },
+]
+
+const routes = [
+  // /:orderId -> matches only numbers
+  { path: '/:orderId(\\d+)' },
+  // /:productName -> matches anything else
+  { path: '/:productName' },
+]
+
+const routes = [
+  // /:chapters -> matches /one, /one/two, /one/two/three, etc
+  { path: '/:chapters+' },
+  // /:chapters -> matches /, /one, /one/two, /one/two/three, etc
+  { path: '/:chapters*' },
+]
+
+
+	fariha.nayeem@agni.com,
+enamulislamjisan.official@gmail.com
+const routes = [
+  // only match numbers
+  // matches /1, /1/2, etc
+  { path: '/:chapters(\\d+)+' },
+  // matches /, /1, /1/2, etc
+  { path: '/:chapters(\\d+)*' },
+]
+
+
+
+
+Avoiding slow regex 
+const routes = [
+  // This creates a very slow regex because of the greedy `.*` followed by `*` and a static string
+  { path: '/:pathMatch(.*)*/something-at-the-end' },
+]
+
+In practice, use these match everything params only in the very end of the URL. If you need them in the middle of the path, do not make them repeatable:
+
+const routes = [
+  // This is fine because the `.*` is at the end
+  { path: '/:pathMatch(.*)/something-at-the-end' },
+]
+
+Named Routes
+const routes = [
+  {
+    path: '/user/:username',
+    name: 'profile', 
+    component: User
+  }
+]
+
+<router-link :to="{ name: 'profile', params: { username: 'erina' } }">
+  User profile
+</router-link>
+
+
+router.push({ name: 'profile', params: { username: 'erina' } })
+
+
+
+
+nested-routes.
+https://router.vuejs.org/guide/essentials/nested-routes.html
+
+
+const routes = [
+  {
+    path: '/user/:id',
+    component: User,
+    children: [
+      {
+        // UserProfile will be rendered inside User's <router-view>
+        // when /user/:id/profile is matched
+        path: 'profile',
+        component: UserProfile,
+      },
+      {
+        // UserPosts will be rendered inside User's <router-view>
+        // when /user/:id/posts is matched
+        path: 'posts',
+        component: UserPosts,
+      },
+    ],
+  },
+]
+
+
+const routes = [
+  {
+    path: '/user/:id',
+    component: User,
+    // notice how only the child route has a name
+    children: [{ path: '', name: 'user', component: UserHome }],
+  },
+]
+
+
+
+Named Views 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

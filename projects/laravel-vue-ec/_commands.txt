@@ -1,0 +1,6 @@
+composer create-project laravel/laravel:^11.0 example-app
+
+npm install
+npm run build
+
+npm install tailwindcss @tailwindcss/vite

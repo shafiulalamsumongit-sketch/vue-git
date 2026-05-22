@@ -1,0 +1,49 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --sidebar-width: 240px;
+  --sidebar-bg: #1e1e2e;
+  --sidebar-hover: #2a2a3e;
+  --sidebar-active: #6c63ff;
+  --sidebar-text: #cdd6f4;
+  --sidebar-muted: #6c7086;
+  --topbar-height: 56px;
+  --content-bg: #f4f6fb;
+  --card-bg: #ffffff;
+  --accent: #6c63ff;
+  --accent-light: #ede9fe;
+  --text-primary: #1e1e2e;
+  --text-secondary: #6c7086;
+  --border: #e2e8f0;
+  --success: #40c97f;
+  --error: #f38ba8;
+  --warning: #fab387;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: var(--content-bg);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+}

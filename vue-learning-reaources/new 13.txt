@@ -1,0 +1,15 @@
+https://vuejs.org/examples/#modal
+
+Nalitabari Rubber Dam Bridge
+
+
+<script>
+export default {
+  name: "HelloWorld",
+  data() {
+    return {
+      showModal: false,
+    };
+  },
+};
+</script>

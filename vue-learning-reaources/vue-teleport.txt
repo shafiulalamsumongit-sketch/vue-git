@@ -1,0 +1,66 @@
+
+https://enterprisevue.dev/blog/understanding-vue-teleport/
+
+
+
+<!-- src/App.vue -->
+<template>
+  <Modalview msg="Vue 3 Teleport Modalview Demo" />
+</template>
+
+<script>
+import Modalview from "./components/Modalview.vue";
+export default {
+  name: "App",
+  components: {
+    Modalview
+  },
+};
+</script>
+<style>
+</style>
+
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vite-vuejs-project</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="my-modal" style="border: green 3px solid"></div>
+	<div id="modal-target"></div> <!-- This is the target for teleported content -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
+
+<template>
+  <div class="hello">
+    <h1>{{ msg }}</h1>
+    <teleport to="#my-modal">
+      <button @click="showModal = true" >Open Modal</button>
+      <div v-if="showModal" id="myModal">
+        <div class="modal-content">
+          <span @click="showModal = false">&times;</span>
+          <h3>This is the title</h3>
+          <p>This is the awesome content</p>
+        </div>
+      </div>
+    </teleport>
+  </div>
+</template>
+
+<script>
+export default {
+  name: "Modalview",
+  data() {
+    return {
+      showModal: false,
+    };
+  },
+};
+</script>

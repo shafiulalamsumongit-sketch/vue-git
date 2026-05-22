@@ -1,0 +1,77 @@
+What is a Computed Property?
+A computed property is a reactive value derived from other reactive data.
+👉 Think of it as cached logic that automatically updates when its dependencies change.
+
+Key characteristics
+- Cached (runs only when dependencies change)
+- Reactive
+- Used like a property, not a function
+
+# Best for derived state
+<script setup>
+import { ref, computed } from 'vue'
+const price = ref(100)
+const quantity = ref(2)
+const totalPrice = computed(() => {
+  console.log('Computed executed')
+  return price.value * quantity.value
+})
+</script>
+<template>
+  <p>Total: {{ totalPrice }}</p>
+</template>
+
+When SHOULD You Use Computed?
+
+Use computed when:
+- Value is derived from state
+- Same value is used multiple times
+- Expensive calculations
+- Filtering, sorting, formatting
+
+When SHOULD You Use Methods?
+- Use methods when:
+- You need to pass arguments
+- You want logic executed on event
+- No need for caching
+
+Computed with GET & SET (Two-Way Computed)
+const firstName = ref('Shafiul')
+const lastName = ref('Alam')
+
+const fullName = computed({
+  get() {
+    return firstName.value + ' ' + lastName.value
+  },
+  set(value) {
+    const parts = value.split(' ')
+    firstName.value = parts[0]
+    lastName.value = parts[1]
+  }
+})
+
+Options API Version (Classic Vue)
+export default {
+  data() {
+    return {
+      price: 100,
+      quantity: 2
+    }
+  },
+  computed: {
+    totalPrice() {
+      return this.price * this.quantity
+    }
+  },
+  methods: {
+    totalPriceMethod() {
+      return this.price * this.quantity
+    }
+  }
+}
+
+Final Rule of Thumb
+
+🔹 If you need a value → use computed
+🔹 If you need an action → use method
+🔹 If you need side effects → use watch
